@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真空球 · 工作台</title>
+<style>
+:root{--ink:#1a1a1a;--ochre:#b8862f;--verm:#9c2b1f;--cyan:#2e86ab;--paper:#fbfaf6;--line:#d8d4c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Times New Roman",SimSun,serif}
+header{padding:18px 20px 10px;border-bottom:2px solid var(--ochre)}
+h1{margin:0;font-size:24px;font-weight:600}
+.sub{color:#666;font-size:13px;margin-top:4px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:5}
+nav button{font:inherit;font-size:14px;padding:6px 12px;background:none;border:1px solid var(--line);border-radius:2px;cursor:pointer}
+nav button[aria-selected=true]{border-color:var(--ochre);color:var(--ochre);font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:18px;margin:8px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border:1px solid var(--line);background:#fff;padding:10px 12px;border-radius:3px}
+.card h3{margin:0 0 4px;font-size:15px}
+.card p{margin:2px 0;font-size:13px;color:#444}
+svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:14px}
+label.ck{display:flex;gap:6px;align-items:center}
+#counts{font-size:13px;color:#333;background:#f3f1ea;border-left:3px solid var(--ochre);padding:6px 10px;margin:8px 0}
+#panel{font-size:14px;border:1px solid var(--line);background:#fff;padding:10px 12px;min-height:96px}
+.sliders{display:grid;grid-template-columns:120px 1fr 60px;gap:6px 10px;align-items:center;font-size:14px;max-width:680px}
+input[type=range]{width:100%}
+#zoneout{font-size:15px;margin:10px 0;padding:8px 12px;border:1px solid var(--line);background:#fff}
+#why{font-size:13px;color:#444}#why li{margin:2px 0}
+.row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:4px 0;font-size:13px;cursor:pointer}
+.row:hover{background:#f7f5ee}
+.row b{min-width:150px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid #e6e3da;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#f3f1ea}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:#777;font-size:12px}
+@media print{nav,.controls{display:none}section{display:block}svg{page-break-inside:avoid}}
+</style></head><body>
+<header><h1>真空球 · 工作台</h1>
+<div class="sub">四轴、四开关、七区与 34 行台账；十六格＝命题 18.2 的实物。单文件、断网可用。</div></header>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="read">读</button>
+<button role="tab" aria-selected="false" data-t="fig">图</button>
+<button role="tab" aria-selected="false" data-t="sand">沙盘</button>
+<button role="tab" aria-selected="false" data-t="judge">裁决</button>
+<button role="tab" aria-selected="false" data-t="ask">问</button>
+</nav>
+<main>
+<section id="read" class="on">
+<h2>七区速查</h2>
+<div class="grid" id="cards"></div>
+<p style="font-size:13px;color:#666">来源：第 9.1、15.1、18 章；等级 B（判据可核）。</p>
+</section>
+
+<section id="fig">
+<h2>十六格超立方（命题 18.2）</h2>
+<svg id="cube" viewBox="0 0 620 420" role="img" aria-label="十六格超立方，可拖拽旋转" tabindex="0"></svg>
+<div class="controls">
+<label class="ck"><input type="checkbox" id="ckA"> A（不对称：S4 劈成 S4a／S4b）</label>
+<label class="ck"><input type="checkbox" id="ckN"> N（非对易：S3 分叉为 S3／S3*）</label>
+<label class="ck"><input type="checkbox" id="ckM"> M（不可通约：跳出为并列线）</label>
+<button id="reset">复位视角</button>
+<span style="color:#666">拖拽旋转；Tab 聚焦后方向键微调</span>
+</div>
+<div id="counts"></div>
+<div id="panel">点一个顶点（或用 Tab＋Enter）看它属于哪一格、对应哪个案例。</div>
+</section>
+
+<section id="sand">
+<h2>沙盘：拨四个轴，看落到哪一格</h2>
+<div class="sliders" id="axes"></div>
+<div class="controls">
+<label class="ck"><input type="checkbox" id="sA"> A＝1</label>
+<label class="ck"><input type="checkbox" id="sN"> N＝1</label>
+<label class="ck"><input type="checkbox" id="sM"> M＝1</label>
+</div>
+<div id="zoneout"></div>
+<ol id="why"></ol>
+<div class="two">
+<div><h3 style="font-size:15px">代价归属 w</h3><svg id="wtri" viewBox="0 0 320 260" role="img" aria-label="代价归属三角"></svg></div>
+<div><h3 style="font-size:15px">w 三分量</h3><div class="sliders" id="wsliders"></div><p style="font-size:12px;color:#666">只作示意：三项归一化显示，不代替台账的 w 列。</p></div>
+</div>
+</section>
+
+<section id="judge">
+<h2>台账 · 34 行</h2>
+<div class="two"><div id="list"></div><div id="detail" class="card"><p>点左边一行，看它的编码、章号与失败线。</p></div></div>
+</section>
+
+<section id="ask">
+<h2>九问</h2>
+<div id="qform"></div>
+<div id="qout" class="card"><p>填完九问，给出暂定区与待补项。</p></div>
+</section>
+</main>
+<footer>源：data/cases.csv、命题 18.2、判定树十一步。十六格计数与 <code>analysis/classify.py</code> 同源；纸面静帧见图 9.3。未发布、不碰 DOI、不入合集。</footer>
+<script>
+// <pure>
+function zone(k,r,s,t,a,n){
+  if(r===0&&k===1)return "S1";
+  if(r===0&&s===1&&t===1)return "B1";
+  if(r===0&&s===1&&t===0)return "S2";
+  if(r===1&&t===1)return a?"S4b":"S4a";
+  if(r===1&&t===0)return n?"S3":"S3*";
+  if(r===0&&s===0&&t===1)return "B2";
+  return "S0";
+}
+function cells(){
+  const out=[];
+  for(let k=0;k<2;k++)for(let r=0;r<2;r++)for(let s=0;s<2;s++)for(let t=0;t<2;t++){
+    const set=new Set(); for(const a of [0,1])for(const n of [0,1]) set.add(zone(k,r,s,t,a,n));
+    out.push({k:k,r:r,s:s,t:t,z:[...set]});
+  }
+  return out;
+}
+function counts(){
+  const c={};cells().forEach(cell=>{cell.z.forEach(z=>{c[z]=(c[z]||0)+1/cell.z.length;});});
+  Object.keys(c).forEach(z=>{c[z]=Math.round(c[z]*100)/100;});
+  return c;
+}
+// </pure>
+const DATA=[{"n":"土壤盐渍化","z":"S4a","ch":"2、12","g":"C","sig":"慢变量=根区盐储；只排水→盐随毛管回流","fail":"只排水、盐储未动而产量持续回升（未找到）","src":"FAO 盐碱地治理综述（转引土壤盐渍化条目）｜B"},{"n":"npm","z":"S4b","ch":"22、23、25","g":"B","sig":"事件后 3 个月使用量 −74%（包层去依赖）；十年后替代品份额 27.2%（保留比 2.7）；绝对下载量 2019 为事件前 7.6 倍——被生态增长盖住，不","fail":"替代份额十年内跨过 50% → 锁定不成立（未出现）","src":"npm left-pad 事件条目｜B"},{"n":"语言政策·土耳其","z":"N/A","ch":"4、11、18","g":"C","sig":"换字母与清词同时发生；两项由同一机构同套文件推行","fail":"若两操作顺序无关→N=0（未找到）","src":"TDK 史；Lewis 1999（待核原书）；世界知识条目｜B"},{"n":"语言政策·挪威","z":"S4b","ch":"4、11、25","g":"B","sig":"迟滞：1938 激进形→1981 部分回退→2005 废副形；激进形始终未撤，故存量不回原点","fail":"若 1938 后无任何回退→迟滞判据错","src":"挪威语言冲突条目｜B"},{"n":"语言政策·中国","z":"S4b","ch":"4、19、32","g":"B","sig":"规范可逆、存量不可逆；二简 9 年撤回；恢复的 11＋15＋45 字均由在用字撑起","fail":"只付C、不动存量而退出（未找到）","src":"《第一批异体字整理表》条目；二简字条目；国务院 1986-06-24 通知（待核"},{"n":"语言政策·印尼","z":"B1","ch":"4、15、17","g":"B","sig":"换标未抹掉词位差别；无回退（1987/2009/2015/2022 仅微调）","fail":"若发现印尼因换标而须重定词表→N=1","src":"EYD 条目；共和拼写条目；KBBI 条目｜B"},{"n":"央行前瞻指引","z":"S3","ch":"6、9、18","g":"C","sig":"次序依赖；1994 后出现会前漂移（24小时 +49bp 的口径，待核）","fail":"两种顺序结果相同（未找到）","src":"forward guidance 条目｜C（转引文献待核）"},{"n":"语言复兴·爱尔兰","z":"S4b","ch":"23、32、33","g":"B","sig":"只靠学校→未产出可持续流利度；Gaeltacht 继续衰退","fail":"只靠学校而家庭使用率上升（未找到）","src":"language revitalization 条目｜B"},{"n":"语言复兴·希伯来","z":"S4b","ch":"22、23、25","g":"B","sig":"儿童在沉浸环境中作第一语言习得","fail":"只动其一而复兴（未找到）","src":"Revival of the Hebrew language 条目｜A/B（史实"},{"n":"完全竞争","z":"S0","ch":"9、18、20","g":"A（定理）／B（","sig":"配置与初始切法无关（Pareto 最优）；任何切法一样好","fail":"Greenwald–Stiglitz 1986：市场不完全或信息不对称时，竞争均衡连受约束 Pareto 最优都不是","src":"福利经济学基本定理条目；Greenwald & Stiglitz 1986｜A（"},{"n":"医院床位占用率与拥挤","z":"S1","ch":"5、8、16","g":"B","sig":"占用过 85% 后周期性床位危机；等待时间非线性上升；无迟滞（上不去也回不来的是流量，不是状态）","fail":"占用 <85% 仍长期拥挤 → κ 的入口错（拥堵另有来源）","src":"英格兰床位管理（King's Fund 传统 85% 阈值；2017 Q1 平均"},{"n":"公路 v","z":"S1","ch":"1、2、5","g":"B","sig":"LOS 由 A–B 落到 D–F；85% 以下自由流","fail":"v/c>1 而 LOS 仍 A（需求被抑制或口径变）→ 阈值不可比","src":"HCM 服务水平条目；英国 85%／100% 实践｜B"},{"n":"法律翻译的不可通约","z":"S5","ch":"2、10、15","g":"C（映射）／B（","sig":"并列、无共同量度；只能加注或保留原词","fail":"被判 non-equivalence 却仍能用同一量度比较（如赔偿额）→ M 过宽","src":"Šarčević 对等三分类（near／partial／non-equivale"},{"n":"颜色词系统","z":"N/A","ch":"1、32","g":"C（映射）／B（","sig":"切法有系统差异（2—11 个基本色词），但可投射到同一色空间","fail":"本行即 M 的反例：切法不同 ≠ 不可通约；按树落 S0 也暴露 S0 判据缺陷","src":"Berlin–Kay 基本色词；CIELAB／Munsell 色空间｜B"},{"n":"法人作为新选择单位","z":"S6","ch":"13、15、24","g":"B","sig":"新单位（永续存在）、新继承（章程与股权）、层间选择（注册机关与法院）","fail":"合伙与个体户也满足同一签名 → 永续人格不是必要条件","src":"Blackstone 定义（永续／拟制人格／起诉应诉）；1844 注册、1855"},{"n":"模型选择","z":"S2","ch":"2、7、9","g":"B","sig":"阈值判决：ΔAIC<2 实质支持、>10 基本无支持；无迟滞；重选得同一结果","fail":"ΔAIC=3 在 σ*=2 下掉回 S1（4.20 示意）→ 边界带，不计成立","src":"Burnham & Anderson 2002 惯例（ΔAIC=2）；4.19 "},{"n":"验收抽样","z":"S2","ch":"2、7、9","g":"B","sig":"OC 曲线；接收／拒收阈值；无迟滞","fail":"AQL 1.5%→2.5% 时 2% 缺陷批次由拒收变接收（4.20）→ 边界带","src":"ISO 2859；AQL／LTPD 惯例｜B"},{"n":"Goodhart 指标博弈","z":"S3","ch":"6、26、27","g":"C","sig":"指标漂移、目标与度量分离、博弈；次序依赖（先定指标与先看行为，结果不同）","fail":"指标多年不变而无漂移 → ρ 测错","src":"Goodhart 1975；Manheim & Garrabrant 2018 "},{"n":"北大西洋鳕鱼崩溃","z":"S4a","ch":"8、17、21","g":"B","sig":"存量降至历史 1%；六群中三群 −90%、北方鳕 −99%；禁渔 18 年仅回到原值 10%（2010）；按 1992—2007 倍增 5.8 年，回半还需约 ","fail":"禁渔后快速恢复 → 慢变量条件错","src":"1992 禁渔；DFO 评估；恢复估计最长 84 年｜B"},{"n":"ICD-11 传统医学章节","z":"S5","ch":"1、10、30","g":"C（映射）／B（","sig":"并列：WHO 要求 TM 编码“与第 1—25 章西医概念并用”；无等价表；只能加注","fail":"两系统能用同一量度（如统一疗效指标）完全比较 → M 过宽","src":"ICD-11 第 26 章 TM1；WHO Reference Guide 用法"},{"n":"实验室多细胞化","z":"S6","ch":"13、24","g":"B","sig":"新单位（集群繁殖）、新继承（亲子集群）、分工（细胞类型分化出现）","fail":"集群繁殖不能稳定遗传 → 不是新单位","src":"雪球酵母定向演化，3000 代形成毫米级集合｜B"},{"n":"语义棘轮","z":"S4b","ch":"17、20、23","g":"B","sig":"只进不出：退场率极低；词表单调增长；无回退","fail":"退场率接近进入率 → 棘轮不成立","src":"粗码 ch36（5 年 +3908／−72，54:1）｜A/B（系列内）"},{"n":"主权评级顺周期","z":"S3","ch":"6、16、25","g":"B","sig":"降级幅度超过基本面恶化（超调）；利差放大；次序依赖","fail":"降级后利差按基本面回落、无放大 → 方向错","src":"Procyclical Role of Rating Agencies（1999"},{"n":"电力系统备用容量","z":"S1","ch":"5、8、19","g":"B","sig":"备用率低于裕度后失负荷期望（LOLE）上升；N-1 校验失败；无迟滞（升/降负载走同一条曲线）","fail":"备用率<15% 而无失负荷记录 → κ 判据错（裕度另有地方口径）","src":"规划备用裕度 15%（NERC／ENTSO-E 惯例）｜B"},{"n":"卫生技术评估的 ICER 阈值","z":"S2","ch":"7、30、32","g":"B","sig":"阈值判决：ICER 过阈值则不纳入；阈值一改，纳入清单翻转；无迟滞","fail":"阈值内外都纳入（阈值未生效）→ σ* 声明错","src":"NICE £20—30k/QALY 区间；WHO-CHOICE 1—3×人均 G"},{"n":"信托与大陆法的对等","z":"S5","ch":"2、10、15","g":"C（映射）／C（","sig":"并列：只能功能替代＋加注，不能直译；无等价表","fail":"若两边能用同一量度（受益权估值）完全比较 → M 过宽","src":"比较法功能对等判据；信托移植文献（C，待核原文）｜C"},{"n":"科层制","z":"S6","ch":"13、15、24","g":"B/C","sig":"新单位（职位永续）、新继承（规则与文书档案）、层间选择（考试/任命/审计）","fail":"家产制同样有层级但无规则继承 → 若它也满足签名，则“规则继承”不是必要条件","src":"Weber 理想型（管辖、层级、文书、任命、规则）｜B/C"},{"n":"大模型基准优化","z":"S3","ch":"26、27","g":"C","sig":"基准饱和后分数与分布外表现脱钩；顺序依赖（先刷榜再换任务 ≠ 反之）","fail":"基准分数与分布外表现长期同向 → S3 不适用","src":"Goodhart 四家族（Manheim & Garrabrant）｜C（推演）"},{"n":"模型权重与接口锁定","z":"S4b","ch":"26","g":"C","sig":"单方撤回即断链；恢复靠镜像而非换模型；份额慢慢挪","fail":"出现大规模换模型且无人付 C → 方向错","src":"npm 先例（§4.48）＋依赖入度｜C（推演）"},{"n":"稳定币支付轨道锁定","z":"S4b","ch":"29","g":"C","sig":"平价与流动性同向；赎回顺序决定谁受损；转换成本落在商户","fail":"小商户普遍迁移且无人替付 C → w_C 条件错","src":"转换成本归属（w_C）＋清算网络｜C（推演）"},{"n":"晶圆代工产能","z":"S1","ch":"28","g":"C","sig":"利用率过阈值后交期非线性上升；价格只线性跟随（排队，不是定价）；无迟滞","fail":"交期与利用率线性同步 → 排队机制错","src":"产能利用率惯例（实务 95% 上限）｜C"},{"n":"先进制程设计与 EDA 锁定","z":"S4b","ch":"13、15、28","g":"C","sig":"锁定在生态（IP 库、验证套件、签核流程）；迁移成本落在基座","fail":"无补偿而大规模换 EDA → w_C 条件错","src":"EDA/IP 生态惯例｜C"},{"n":"代工—设计：层间耦合","z":"N/A","ch":"13、15、16","g":"C","sig":"上行 U：产能→设计层可用配额（连续）；下行 D：需求越阈值→扩产承诺（跳跃）；交期在层间放大","fail":"跨层直接比读数（把配额与覆盖率当同一量）→ L=1 画法错","src":"THEORY §4.22—4.23 两层通道（粗码）＋半导体供应链｜C"},{"n":"珊瑚礁相变","z":"S4a","ch":"8、21、22","g":"B/C","sig":"相变难逆（原文：difficult to reverse）；珊瑚覆盖率阶跃下降；恢复慢","fail":"只降营养盐、存量未动却恢复 → 慢变量条件错","src":"Alternative states on coral reefs（2008 综"}];
+const ZONES=[["S0","真空","怎么切都一样；零点，不占案例"],["S1","稀缺","容量击穿；角点与排队"],["S2","选择","阈值判决；可重选"],["S3","反身","次序依赖；无迟滞"],["S4a","反馈迟滞","码可换；2C 带"],["S4b","锁定迟滞","码不可换；棘轮"],["S5","不可通约","只能并列"],["B1","窟窿","有实例、不设机制"],["B2","窟窿","可证为空"],["S3*","签名存疑","N=0 的反身"]];
+document.getElementById('cards').innerHTML=ZONES.map(([z,n,d])=>`<div class="card"><h3>${z} ${n}</h3><p>${d}</p><p style="color:#666">案例：${(DATA.find(x=>x.z===z)||{}).n||"—"}</p></div>`).join('');
+// 图：4D→2D 正交投影
+let ang={xy:0.5,zw:0.4,xw:0.3,yz:0.2};
+const svg=document.getElementById('cube');
+function proj(v){
+  let [x,y,z,w]=v;
+  const c1=Math.cos(ang.xy),s1=Math.sin(ang.xy);
+  [x,y]=[x*c1-y*s1,x*s1+y*c1];
+  const c2=Math.cos(ang.zw),s2=Math.sin(ang.zw);
+  [z,w]=[z*c2-w*s2,z*s2+w*c2];
+  const c3=Math.cos(ang.xw),s3=Math.sin(ang.xw);
+  [x,w]=[x*c3-w*s3,x*s3+w*c3];
+  const c4=Math.cos(ang.yz),s4=Math.sin(ang.yz);
+  [y,z]=[y*c4-z*s4,y*s4+z*c4];
+  const d=2.6/(3+w*0.45);
+  return {x:310+x*180*d,y:210+y*180*d,d:w};
+}
+const verts=[];for(let i=0;i<16;i++){verts.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1,(i&8)?1:-1]);}
+const edges=[];for(let i=0;i<16;i++)for(let b=0;b<4;b++){const j=i^(1<<b);if(j>i)edges.push([i,j]);}
+const SHADE={"S0":"#fff","S1":"#3a3a3a","S2":"#777","S3":"#222","S4a":"#999","S4b":"#555","B1":"#bbb","B2":"#eee","S3*":"#ddd"};
+function vertexZone(v){const bit=b=>v[b]>0?1:0;return zone(bit(0),bit(1),bit(2),bit(3),1,1);}
+function draw(){
+  const A=document.getElementById('ckA').checked,N=document.getElementById('ckN').checked,M=document.getElementById('ckM').checked;
+  const P=verts.map(proj);let s='';
+  edges.forEach(([i,j])=>{s+=`<line x1="${P[i].x.toFixed(1)}" y1="${P[i].y.toFixed(1)}" x2="${P[j].x.toFixed(1)}" y2="${P[j].y.toFixed(1)}" stroke="#c9c5b9" stroke-width="1"/>`;});
+  verts.forEach((v,i)=>{
+    let z=vertexZone(v); if(z==="S4a"&&A)z="S4a"; if(z==="S3"&&N)z="S3";
+    const label=M?"S5":(z==="S3"&&N?"S3/S3*":(z.startsWith("S4")&&A?z:z));
+    s+=`<circle data-i="${i}" tabindex="0" role="button" aria-label="${label}" cx="${P[i].x.toFixed(1)}" cy="${P[i].y.toFixed(1)}" r="8" fill="${M?'#ddd':SHADE[z]||'#888'}" stroke="#333" stroke-width="1.4"/>`;
+    s+=`<text x="${(P[i].x+11).toFixed(1)}" y="${(P[i].y-9).toFixed(1)}" font-size="10" fill="#333">${label}</text>`;
+  });
+  if(M){s+=`<line x1="40" y1="380" x2="580" y2="380" stroke="#9c2b1f" stroke-width="2" stroke-dasharray="6 4"/><text x="40" y="370" font-size="11" fill="#9c2b1f">M=1：跳出为一条并列线，排序失效</text>`;}
+  svg.innerHTML=s;
+  svg.querySelectorAll('circle').forEach(c=>c.addEventListener('click',()=>pick(+c.dataset.i)));
+  svg.querySelectorAll('circle').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+c.dataset.i);}}));
+  const c=counts();
+  document.getElementById('counts').textContent=`本页复现 16 格计数：S1 ${c.S1}｜S2 ${c.S2}｜S3 ${(c.S3||0)+(c['S3*']||0)}（其中 S3* ${c['S3*']||0}）｜S4a ${c.S4a}｜S4b ${c.S4b}｜S0 ${c.S0}｜B1 ${c.B1}｜B2 ${c.B2}`;
+}
+function pick(i){
+  const v=verts[i],bit=b=>v[b]>0?1:0;
+  const z=vertexZone(v);const A=document.getElementById('ckA').checked,N=document.getElementById('ckN').checked;
+  const zz=(z==="S4a"&&A)?"S4a／S4b":(z==="S3"&&N?"S3／S3*":z);
+  const ex=DATA.find(x=>x.z===z)||DATA.find(x=>x.z.startsWith(z))||{n:"（暂无）",ch:"—",g:"—"};
+  document.getElementById('panel').innerHTML=`<b>顶点 ${i}：</b>κ${bit(0)?'>1':'≤1'}、ρ${bit(1)?'>1':'≤1'}、σ̃${bit(2)?'>1':'≤1'}、θ${bit(3)?'>θ*':'≤θ*'} → <b>${zz}</b><br>例：${ex.n}（章节 ${ex.ch}；等级 ${ex.g}）<br>判定：先问 M、G，再看 ρ 与 κ；ρ>1 时由 θ 与 A／N 分岔。`;
+}
+['ckA','ckN','ckM'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
+document.getElementById('reset').onclick=()=>{ang={xy:0.5,zw:0.4,xw:0.3,yz:0.2};draw();};
+let drag=null;
+svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);});
+svg.addEventListener('pointermove',e=>{if(!drag)return;ang.xy+=(e.clientX-drag.x)*0.006;ang.zw+=(e.clientY-drag.y)*0.006;drag={x:e.clientX,y:e.clientY};draw();});
+svg.addEventListener('pointerup',()=>{drag=null;});
+svg.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft')ang.xy-=0.06;else if(k==='ArrowRight')ang.xy+=0.06;else if(k==='ArrowUp')ang.xw-=0.06;else if(k==='ArrowDown')ang.xw+=0.06;else return;e.preventDefault();draw();});
+// 沙盘
+const AX=[["κ","容量紧度"],["ρ","反身增益"],["σ̃","选择强度"],["θ","快慢比"]];
+document.getElementById('axes').innerHTML=AX.map(([s,n],i)=>`<label for="ax${i}">${s} ${n}</label><input id="ax${i}" type="range" min="0" max="2" step="0.05" value="${i===0?1.2:0.8}"><output id="o${i}">—</output>`).join('');
+function sand(){
+  const val=i=>+document.getElementById('ax'+i).value;
+  const [k,r,s,t]=[val(0),val(1),val(2),val(3)];
+  [0,1,2,3].forEach(i=>document.getElementById('o'+i).textContent=val(i).toFixed(2));
+  const A=document.getElementById('sA').checked?1:0,N=document.getElementById('sN').checked?1:0,M=document.getElementById('sM').checked?1:0;
+  const z=M?"S5":zone(k>1?1:0,r>1?1:0,s>1?1:0,t>1?1:0,A,N);
+  document.getElementById('zoneout').innerHTML=`落点：<b>${z}</b>　（κ${k>1?'>1':'≤1'}、ρ${r>1?'>1':'≤1'}、σ̃${s>1?'>1':'≤1'}、θ${t>1?'>θ*':'≤θ*'}；M=${M}、A=${A}、N=${N}）`;
+  const steps=[];
+  if(M)steps.push("步 1：M=1 → S5（总闸，后面不必问）");
+  else if(r<=1&&k>1)steps.push("步 3：ρ≤1 且 κ>1 → S1（容量击穿，无论快慢）");
+  else if(r<=1&&s>1)steps.push(t>1?"步 4：ρ≤1、σ̃>1、θ>θ* → B1（不可逆选择、无反馈）":"步 5：ρ≤1、σ̃>1、θ≤θ* → S2（阈值判决）");
+  else if(r>1&&t>1)steps.push(A?"步 6：ρ>1、θ>θ*、A=1 → S4b（锁定迟滞）":"步 7：ρ>1、θ>θ*、A=0 → S4a（反馈迟滞）");
+  else if(r>1&&t<=1)steps.push(N?"步 8：ρ>1、θ≤θ*、N=1 → S3（操作非对易）":"步 9：ρ>1、θ≤θ*、N=0 → S3*（签名存疑）");
+  else if(r<=1&&s<=1&&t>1)steps.push("步 10：ρ≤1、σ̃≤1、θ>θ* → B2（可证为空）");
+  else steps.push("步 11：其余 → S0（真空）");
+  document.getElementById('why').innerHTML=steps.map(x=>`<li>${x}</li>`).join('');
+}
+[0,1,2,3].forEach(i=>document.getElementById('ax'+i).addEventListener('input',sand));
+['sA','sN','sM'].forEach(id=>document.getElementById(id).addEventListener('change',sand));
+const WS=[["w_c","编码"],["w_t","延迟"],["w_g","协调"]];
+document.getElementById('wsliders').innerHTML=WS.map(([s,n],i)=>`<label for="w${i}">${n}</label><input id="w${i}" type="range" min="0" max="1" step="0.05" value="${i===0?0.5:0.25}"><output id="wo${i}">—</output>`).join('');
+function wtri(){
+  const w=[0,1,2].map(i=>+document.getElementById('w'+i).value);const sum=w[0]+w[1]+w[2]||1;
+  const p=w.map(x=>x/sum);p.forEach((x,i)=>document.getElementById('wo'+i).textContent=x.toFixed(2));
+  const P=[[160,40],[60,210],[260,210]];const x=p[0]*P[0][0]+p[1]*P[1][0]+p[2]*P[2][0],y=p[0]*P[0][1]+p[1]*P[1][1]+p[2]*P[2][1];
+  document.getElementById('wtri').innerHTML=`<path d="M160,40 L60,210 L260,210 Z" fill="none" stroke="#333"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#9c2b1f"/><text x="150" y="30" font-size="11">编码</text><text x="36" y="226" font-size="11">延迟</text><text x="240" y="226" font-size="11">协调</text>`;
+}
+[0,1,2].forEach(i=>document.getElementById('w'+i).addEventListener('input',wtri));
+// 裁决
+document.getElementById('list').innerHTML=DATA.map((d,i)=>`<div class="row" data-i="${i}" tabindex="0"><b>${d.n}</b><span>${d.z}</span><span style="color:#666">章 ${d.ch}</span></div>`).join('');
+function detail(i){const d=DATA[i];document.getElementById('detail').innerHTML=`<h3 style="margin:0 0 6px">${d.n}</h3><p>区：<b>${d.z}</b>　等级：${d.g}　主要章节：${d.ch}</p><p>签名：${d.sig||"—"}</p><p>失败线：${d.fail||"—"}</p><p style="color:#666">来源：${d.src||"—"}</p>`;}
+document.querySelectorAll('#list .row').forEach(r=>{r.addEventListener('click',()=>detail(+r.dataset.i));r.addEventListener('keydown',e=>{if(e.key==='Enter'){detail(+r.dataset.i);}});});
+// 问
+const Q=[["q1","有边界事件吗（击穿／翻转／锁定／不可逆）？"],["q2","观测层写清了吗（规范／存量／场／平台／包）？"],["q3","σ* 与 θ* 声明了吗？"],["q4","谁被切、切法贵不贵（κ）？"],["q5","有反馈吗（ρ）？"],["q6","选择压多大（σ̃）？"],["q7","慢变量多慢（θ）？"],["q8","码能不能换（A）？操作共享状态吗（N）？"],["q9","有没有共同量度（M）？有没有新层（G）？"]];
+document.getElementById('qform').innerHTML=Q.map(([id,t])=>`<p style="font-size:14px;margin:6px 0">${t}<br><select id="${id}"><option value="">—</option><option value="1">是</option><option value="0">否</option><option value="na">N/A</option></select></p>`).join('')+`<button id="qgo">给出暂定区</button>`;
+document.getElementById('qgo').onclick=()=>{
+  const g=id=>document.getElementById(id).value;
+  const miss=[];
+  if(g('q1')!=='1')miss.push("准入：无边界事件 → N/A（不进图）");
+  if(g('q3')!=='1')miss.push("阈值未声明 → 不可判");
+  if(g('q2')!=='1')miss.push("观测层未写 → 区不可执行");
+  let out="暂定：不可判（先补上面几项）";
+  if(g('q1')==='1'&&g('q3')==='1'&&g('q2')==='1'){
+    const M=g('q9')==='1'?"1":"0";
+    out=M==="1"?"暂定：S5（并列）":"暂定：需按四轴符号判（用“沙盘”拨一下；本页不替你填读数）";
+  }
+  document.getElementById('qout').innerHTML=`<p>${out}</p>`+(miss.length?`<p>待补：</p><ul>${miss.map(x=>`<li>${x}</li>`).join('')}</ul>`:"");
+};
+// 切换
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));if(b.dataset.t==='fig')draw();if(b.dataset.t==='sand'){sand();wtri();}});
+draw();sand();wtri();
+</script></body></html>

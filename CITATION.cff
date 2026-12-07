@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. 若使用本作，请按下述格式引用。"
+type: book
+title: "真空球：把理想一条条抽掉，看真实世界先塌在哪里——四轴、四开关与七区的反向分类 / The Vacuum Sphere: Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones"
+abstract: >-
+  本书从真空球（S0）出发，把九条理想化一条条抽掉，记录真实世界在哪里先塌。抽除是组合而非一一对应：四轴（容量、反身、选择、快慢）、四开关（不可通约、不对称、非对易、层级）、输出向量（代价归属）与七区（含两个窟窿）给出一张相图；上界统计力学与下界美学之间的领域在其上各居其位。四层身份：分类、代数（消融构成带单位元的幂等半群，有稳定子与轨道，商是带窟窿的半格，分类命题由脚本机核）、谱系（让出与两级回响）、工程（八例失败学案卷与决策卡）。只给方向，不给年份与幅度；每条主张带 A/B/C 等级与失败线；作用域只覆盖共享状态的塌陷。
+  Abstract (English). Starting from a constraint-free vacuum sphere (S0), the book ablates nine idealizations one by one and records where the real world collapses first. Ablation is combinatorial: four axes (capacity, reflexivity, selection, pace), four switches (incommensurability, asymmetry, non-commutativity, layers), an output vector (who pays) and seven zones plus two holes yield one phase diagram on which domains between statistical mechanics and aesthetics each occupy a position. Four layers: classification; algebra (ablations form an idempotent monoid with identity, with stabilizer and orbit, a quotient semilattice with holes, and a machine-checked classification proposition); lineage (yielding and two grades of reverberation); engineering (eight failure case files and decision cards). Directions only — no dates, no magnitudes; every claim carries an A/B/C grade and a failure line; scope covers shared-state collapse only.
+authors:
+  - family-names: "李"
+    given-names: "毅芃"
+    alias: "Li Yipeng"
+    email: "1610369302@qq.com"
+    affiliation: "独立研究者 / Independent Researcher"
+date-released: "2026-12-08"
+version: "2026-12-08"
+license: CC-BY-4.0
+repository-code: "https://github.com/lyp0746/constraint-collapse"
+keywords:
+  - 反向分类
+  - 消融
+  - 相图
+  - 研究纲领
+  - reverse classification
+  - ablation
+  - phase diagram
+  - research program
