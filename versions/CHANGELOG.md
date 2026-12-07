@@ -386,3 +386,9 @@
 - **接线**：`front_howto` 加工作台入口；`appendix_b` 加“同源声明”；`docs/VISUAL.md` 补 21 张图清单；`docs/NUMBERS.md` 图 21、正文 222,692、页数 470／638。
 - **发布**：`_series/tools/publish_viz.py` 的 BOOKS 加 `constraint-collapse`、中文名映射“真空球”（不进 registry，不碰 DOI）；已投放 27 件，`工作台/真空球.html` 与 `release/真空球.html` 就位，`viz-manifest.txt` 记录 27KB／哈希；`release.sh` 原生复制工作台并写入 MANIFEST（清单与实物一致）。作品集 `作品总目录.html` 新增“研究纲领（未发布）”一节，只链工作台、不链 PDF。
 - 验证：lint 0／0；`xref` 0／0；`numbers` 一致；`classify` exit 0；`tree_check` exit 0；print 470 页越界 0；EPUB 56 条目 XML 无错；工作台 27KB、零外链、纯函数计数与脚本一致。
+
+## 2026-12-08（二）　封面补齐；内部语汇清除
+
+- 封面缺失的根因：`bookkit` 的 `build_cover()` 只读 `<book>/assets/svg/cover.svg`，本仓无此文件 → 返回空 → 整页封面不存在（首屏直接是扉页/版权页）。补 `assets/svg/cover.svg`（纸底、球＋一条朱线＝“抽掉的那一条”），重建后 471 页，封面正常。
+- 正文清除内部编辑语汇“枢纽章”7 处（ch3、14、19×2、25、31、35）：改为“末章／合看章／合看与交接”。“枢纽”只保留在 STRUCTURE 与 CHANGELOG。
+- 节名去关键词堆叠：“可查的样子：四个词”改为“可查的样子（章名）”；“四个问句：短语”改为“四个问句（章名）”，同时满足不重名。
