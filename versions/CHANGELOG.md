@@ -1,5 +1,9 @@
 # CHANGELOG（内部记录，不进发布包）
 
+## 2026-12-08.4（工作台修正）
+
+- 修案例叠加与 A／N 折叠同时打开时的坐标（pts 已是节点数组，需 flat 后取质心）。
+
 ## 2026-12-08.3（工作台重构）　七页签＋DATA 注入＋三图＋检查台
 
 - 新 `analysis/station_template.html`；`analysis/make_station.py` 重写为抽取器：chapters（35）／zones（9）／cases（34）／tools（4）／nine（9）／tree（3）全部构建时注入。

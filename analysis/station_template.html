@@ -426,7 +426,7 @@ function drawCube(){
   E.forEach(([i,j])=>{const a=pts0[i],b=pts0[j];
     s+=`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${(a.d+b.d)/2<0?'#c9c5b9':'#e3dfd3'}" stroke-width="${(a.d+b.d)/2<0?1.1:.8}"/>`;});
   if($('#ckC').checked){
-    const cen={}; pts.forEach(p=>{(cen[p.z]=cen[p.z]||[]).push(p);});
+    const cen={}; pts.flat().forEach(p=>{(cen[p.z]=cen[p.z]||[]).push(p);});
     Object.keys(cen).forEach(z=>{
       const ps=cen[z], x=ps.reduce((a,p)=>a+p.x,0)/ps.length, y=ps.reduce((a,p)=>a+p.y,0)/ps.length;
       const cs=D.cases.filter(c=>c.z===z);
