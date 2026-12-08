@@ -5,7 +5,7 @@
 > **Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones (A Direction-Only Program)**
 >
 > 35 章 / 7 部分 / 23 图（含 2 张整页图版）/ 238,224 汉字 · 印刷版 506 页 A4 · 电阅版 657 页 B5
-> 状态：已发布（GitHub）；DOI 未申请。前置 5 件（总纲、导论、怎么读、速查、时间线）。
+> **DOI**：10.5281/zenodo.24971693　·　概念 DOI：10.5281/zenodo.24971692前置 5 件（总纲、导论、怎么读、速查、时间线）。
 
 ---
 
