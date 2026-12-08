@@ -18,7 +18,7 @@ def cn(p):
 def main():
     src = os.path.join(ROOT, "source")
     ch = sorted(glob.glob(os.path.join(src, "ch*.html")))
-    figs = sum(open(p, encoding="utf-8").read().count("<figure>") for p in glob.glob(os.path.join(src, "*.html")))
+    figs = sum(len(re.findall(r"<figure\b", open(p, encoding="utf-8").read())) for p in glob.glob(os.path.join(src, "*.html")))
     glossary = open(os.path.join(src, "back_glossary.html"), encoding="utf-8").read().count('<tr><td class="l">')
     cases = sum(1 for _ in open(os.path.join(ROOT, "data/cases.csv"), encoding="utf-8-sig")) - 1
     book = open(os.path.join(src, "back_failures.html"), encoding="utf-8").read()

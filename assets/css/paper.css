@@ -292,3 +292,7 @@ table.nat th { text-align: center; }
 .route { border-left: 2px solid #b8862f; padding: 1mm 0 1mm 5mm; margin: 4mm 0 5mm;
          font-size: 9.4pt; line-height: 1.75; color: #3f3f3f; }
 .route b { color: #7a5a1e; }
+
+/* 摘要三段式：段首缩进，段间留白（2026-12-08） */
+.abstract p.abp { margin: 0 0 .55em; text-indent: 2em; }
+.abstract p.abp:last-of-type { margin-bottom: 0; }

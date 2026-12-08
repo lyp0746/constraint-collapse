@@ -4,30 +4,38 @@
 >
 > **Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones (A Direction-Only Program)**
 >
-> 35 章 / 7 部分 / 21 图 / 222,692 汉字 · 印刷版 470 页 A4 · 电阅版 638 页 B5
-> 状态：已发布（GitHub）；DOI 未申请。
+> 35 章 / 7 部分 / 23 图（含 2 张整页图版）/ 237,484 汉字 · 印刷版 505 页 A4 · 电阅版 657 页 B5
+> 状态：已发布（GitHub）；DOI 未申请。前置 5 件（总纲、导论、怎么读、速查、时间线）。
 
 ---
 
 ## 中文
 
-这本书不主张“第三领域”的统一理论，也不主张同调。它只做一件事：**先造一个没有约束的真空球（S0），再把理想化一条条抽掉，看真实世界在哪里塌。**
+这本书不主张“第三领域”的统一理论，也不主张同调。全书七部分、三十五章，做三件事。
 
-抽除是组合，不是一章一洞：单条抽掉只把参数放到极限，真实领域的位置由**同时抽掉哪几条**决定。由此得到四轴（容量 κ、反身 ρ、选择 σ̃、快慢 θ）、四开关（不可通约 M、不对称 A、非对易 N、层级 L/G）、输出向量（代价归属 w）与七区（含 B1／B2 两个窟窿）。上界统计力学、下界美学与诠释之间的各个领域，因此不是被同一个机制解释，而是**在同一张相图上各居其位**。
+**第一，先造一个没有约束的真空球（S0），把九条理想化一条条抽掉。** 抽除是组合，不是一章扎一个洞；每一次抽除都要回答两句：抽掉的是哪一条？哪条预言先破？
 
-四层身份：**分类**（七区与 34 行台账）、**代数**（消融构成带单位元的幂等半群；稳定子与轨道；商是带窟窿的半格；分类命题 18.2 由脚本机核）、**谱系**（让出／弱回响／强回响）、**工程**（八例失败学案卷、七页决策卡、可拨的沙盘）。
+**第二，把落点写成图。** 容量、反身、选择、快慢四条轴，不可通约、不对称、非对易、层级四个开关，加上代价归属向量，给出七个区与两个空白格；上界统计力学与下界美学之间的领域，因此不是被同一个机制解释，而是在同一张相图上各居其位。
 
-只给方向，不给年份与幅度；每条主张带 A/B/C 等级，每章带失败线。作用域写死：**只覆盖共享状态的塌陷**；不相交系统记 N/A。
+**第三，把这张图变成可判的东西。** 一条判定树、一个能跑的核对器、一条事先写下的失败线。
+
+四层得到什么。**分类**：七区与三十四行台账，每行带 A／B／C 等级，结论强度不超过证据强度。**代数**：消融构成带单位元的幂等半群，有稳定子与轨道，商是带窟窿的半格，分类命题 18.2 由脚本逐格机核。**谱系**：让出、弱回响、强回响三代可记，复刻不算回归。**工程**：八例失败学案卷、七页决策卡、一个断网可用的沙盘；每章一个人物、一笔账，写明谁在承担代价。
+
+不做什么。不做统一理论、不做预测、不做处方、不做宣言；不给年份与幅度，不把方向写成幅度，不把载体当案例，不跨层比读数。只给方向、条件与干预的把手。作用域写死：**只覆盖共享状态的塌陷**，不相交系统记 N/A。它是一份研究纲领，不是一部专著。
 
 ## English
 
-This is not a unified theory and not a claim of homology. It builds a constraint-free **vacuum sphere (S0)**, then ablates the idealizations one by one and records **where the real world collapses first**.
+This is not a unified theory and not a claim of homology. Seven parts, thirty-five chapters, three moves.
 
-Ablation is combinatorial: a single ablation only pushes a parameter to its limit; a real domain's position is fixed by **which ablations happen together**. Hence four axes (capacity κ, reflexivity ρ, selection σ̃, pace θ), four switches (incommensurability M, asymmetry A, non-commutativity N, layers L/G), an output vector (who pays, w), and seven zones plus two holes (B1/B2). Domains between statistical mechanics (upper bound) and aesthetics/hermeneutics (lower bound) are therefore not explained by one mechanism; they simply **occupy different positions on one phase diagram**.
+**First, build a constraint-free vacuum sphere (S0), then ablate nine idealizations one by one.** Ablation is combinatorial, not one hole per chapter; each ablation must answer two questions: which idealization was removed, and which prediction breaks first?
 
-Four layers: **classification** (seven zones, a 34-row ledger), **algebra** (ablations form an idempotent monoid with identity; stabilizer and orbit; the quotient is a semilattice with holes; the classification proposition 18.2 is machine-checked), **lineage** (yielding, weak/strong reverberation), **engineering** (eight failure case files, seven decision cards, an interactive sandbox).
+**Second, write the landing points as a diagram.** Four axes (capacity κ, reflexivity ρ, selection σ̃, pace θ), four switches (incommensurability M, asymmetry A, non-commutativity N, layers L/G), and an output vector (who pays, w) give seven zones plus two holes. Domains between statistical mechanics (upper bound) and aesthetics/hermeneutics (lower bound) are therefore not explained by one mechanism; they occupy positions on one phase diagram.
 
-Directions only — no dates, no magnitudes. Every claim carries an A/B/C grade and a failure line. Scope is fixed: **collapse of shared states only**; disjoint systems are recorded N/A.
+**Third, make the diagram checkable.** A decision tree, a runnable checker, and a failure line written down in advance.
+
+Four layers. **Classification**: seven zones and a 34-row ledger, every row graded A/B/C; conclusion strength never exceeds evidence strength. **Algebra**: ablations form an idempotent monoid with identity; stabilizer and orbit; the quotient is a semilattice with holes; proposition 18.2 is machine-checked cell by cell. **Lineage**: yielding, weak and strong reverberation across three generations; replication is not reversion. **Engineering**: eight failure case files, seven decision cards, an offline sandbox; one person and one bill per chapter, naming who carries the cost.
+
+What it does not do. No unified theory, no prediction, no prescription, no manifesto; no dates, no magnitudes; direction is not written as magnitude, carriers are not cases, readings are not compared across layers. Directions, conditions and intervention handles only. Scope is fixed: **collapse of shared states only**; disjoint systems are recorded N/A. It is a research program, not a monograph.
 
 ---
 
@@ -43,7 +51,7 @@ Directions only — no dates, no magnitudes. Every claim carries an A/B/C grade 
 | 六 前沿 | 26—31 | 大模型与 Agent、推荐、供应链、稳定币、医疗 AI、九问 |
 | 七 边界与收束 | 32—35 | 反例清单、同名不同物、不主张什么、停止与接手 |
 
-前置 3 篇（总纲、导论、读法）；后置 5 篇（结语、失败学案卷、术语表、案例索引、参考文献）；附录 A—F（形式化与证明、数据与复现、协议与稳健性、可证伪登记簿、工具与清单、证据与数据缺口）。
+前置 5 件（总纲、导论、读法、速查、时间线）；后置 5 篇（结语、失败学案卷、术语表、案例索引、参考文献）；附录 A—F（形式化与证明、数据与复现、协议与稳健性、可证伪登记簿、工具与清单、证据与数据缺口）。
 
 ## 校次（四道可跑的关）/ Four runnable checks
 
@@ -56,7 +64,7 @@ python analysis/xref.py && python analysis/numbers.py    # 引用与数字一致
 
 ## 工作台 / Workbench
 
-`assets/constraint-collapse-station.html`：单文件、零外链、断网可用。中心展品是 **16 格超立方**（命题 18.2 的实物）：四轴取过线／没过线，开关打开时整块“劈分”或“跳出为并列线”；另有四轴滑块沙盘、34 行台账点云、九问清单。
+`assets/constraint-collapse-station.html`：单文件、零外链、断网可用。与系列同壳（顶栏 54px、三栏全屏）。中心展品是 **16 格超立方**（命题 18.2 的实物）：六個旋转平面的真 4D、开关折叠动画、缩放平移、参数点轨迹、案例叠加、移动端手势；另有四轴滑块沙盘、34 行台账、九问清单。JS 树逐行移植 `analysis/classify.py`，页内自检显示十六格逐格比对；打印回退为图 9.3 静帧。
 
 ## 重建 / Build
 

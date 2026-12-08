@@ -65,3 +65,9 @@ a { color: #0066cc; text-decoration: none; }
 
 /* 参考文献 */
 .refs p { font-size: 10pt; line-height: 1.6; }
+
+/* 人物账 / 部分让出（B5 版） */
+.box-person, .box-yield { border-radius: 4pt; }
+.box-person .t, .box-yield .t { display: block; font-weight: 700; margin-bottom: 6pt; }
+figure.plate { break-before: page; }
+figure.plate svg { width: 100%; height: auto; }

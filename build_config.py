@@ -7,6 +7,8 @@ FRONT = [
     ('总纲\u3000先有真空球，才有塌陷', 'front_preface.html', 'preface'),
     ('导论\u3000这本书在做什么、不做什么', 'front_intro.html', 'intro'),
     ('怎么读这本书：四种读者，四条路线', 'front_howto.html', 'howto'),
+    ('速查\u3000人物与案例：一章一个人，一笔账', 'front_quickref.html', 'quickref'),
+    ('时间线\u3000哪一年、谁、改了什么、落在哪区', 'front_timeline.html', 'timeline'),
 ]
 
 BACK = [
