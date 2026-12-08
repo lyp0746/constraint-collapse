@@ -349,6 +349,7 @@ function renderRead(){
       <ul class="sig">${(c.sig||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>—</li>'}</ul>
       <p class="fail"><b>失败线</b>：${esc(c.fail||'—')}</p>
       <p class="line"><b>拿走</b>：${esc(c.line||'—')}</p>
+      <p class="k">读法：主张 → 签名 → 失败线 → 拿走；台账相关：${(()=>{const rel=D.cases.filter(x=>x.ch.split('、').map(Number).includes(c.no)).slice(0,2).map(x=>x.n);return rel.length?rel.join('、'):'无（画法或边界章）';})()}</p>
       <div class="acts"><button class="btn s" data-sand="${c.no}">拨到沙盘</button><button class="btn s" data-detail="${c.no}">细节</button></div>
     </article>`;
   });
